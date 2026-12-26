@@ -1,0 +1,17 @@
+# Schemas for the three registries. An entry that does not match its schema is not loaded.
+agent.v1:
+  required: [id, version, role, model, max_steps, tools, context, memory_reads, memory_writes]
+  fields:
+    id: string; version: integer; inherits: "base agent id (rules no override can remove)"
+    role: string; model: "default or a model id"; max_steps: integer
+    tools: "glob patterns over world tool names"; context: "context recipe: goal, brief, offer, rules, prospect, event, pipeline_summary"
+    memory_reads: "[prospect, work, business]"; memory_writes: "[prospect, work, business]"
+product.v1:
+  required: [id, version, status, owner, delivers, offer, evidence, limits, delivery_channel]
+  fields:
+    evidence: "list of {claim, file}: a claim with no file is never sent"; limits: "what it does not do"
+    status: "draft | live | paused | retired"; delivery_channel: "e.g. Factory contract v1: submit_order, order_status"
+owner.v1:
+  required: [owner, rules]
+  fields:
+    owner: "{id, name, role, approves, voice}"; rules: "list of {id, scope: business|product|agent, text}"

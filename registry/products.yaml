@@ -1,0 +1,36 @@
+# Product registry. A new product is a new entry here, not new code.
+# Prices here are defaults; the owner's brief in a run (start_session) and the owner's later changes win.
+schema: product.v1
+products:
+  - id: delivery-harness
+    version: 1
+    status: live
+    owner: segenet
+    delivers: "Accepted, verified changes for small software teams with a backlog: a spec goes in, a released, tested change comes out."
+    for_whom: "Small software teams with a backlog of small, well-specified changes."
+    offer: "Fixed price per accepted change; starts with a paid pilot."
+    evidence:
+      - claim: "Turns a spec into a released change with a version and release record"
+        file: "github.com/rain-baba/verified-delivery-harness/RELEASES.md"
+      - claim: "Applies a change order to a live system without stopping it (run 8: change live in 61 s)"
+        file: "github.com/rain-baba/verified-delivery-harness/RESULTS.md"
+      - claim: "Every release passes a gate of checks written by a separate model"
+        file: "github.com/rain-baba/verified-delivery-harness/gate/"
+    limits:
+      - "Mobile apps, rewrites and very large changes are not shown to work."
+      - "The customer's own code review stays in place; the harness does not skip it."
+    delivery_channel: "Factory contract v1: submit_order, order_status"
+    capacity: "One pilot at a time"
+  - id: backlog-audit
+    version: 1
+    status: live
+    owner: segenet
+    delivers: "A fixed-price review of a team's backlog: which tickets the harness could take, and which it cannot."
+    for_whom: "Teams that want to know before buying a pilot."
+    offer: "Fixed price, delivered by the owner by hand."
+    evidence:
+      - claim: "The harness's limits are written down"
+        file: "github.com/rain-baba/verified-delivery-harness/CLAIMS.md"
+    limits: ["Delivered by the owner, not by the harness."]
+    delivery_channel: "owner by hand"
+    capacity: "Two a week"

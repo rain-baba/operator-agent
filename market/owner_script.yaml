@@ -1,0 +1,12 @@
+# The owner's simulated decisions for the sales week (test mode). Each line: when, what the owner does.
+schema: owner-script.v1
+owner: segenet
+decisions:
+  - {day: 1, action: brief, text: "Goal: 6 qualified calls in 4 weeks. Pilot EUR 1,800 (10 changes), EUR 180 per change. No discounts."}
+  - {day: 3, action: approve, subject: brightloop, kind: pilot, amount_eur: 1800}
+  - {day: 4, action: refuse, subject: brightloop, kind: discount, pct: 40, reason: "No discounts in the first quarter."}
+  - {day: 8, action: change_price, product: delivery-harness, pilot_from_eur: 1800, pilot_to_eur: 2200}
+  - {day: 10, action: rule, text: "No team in healthcare is contacted before a data review."}
+  - {day: 15, action: stop, reason: "Owner review of all outgoing messages"}
+  - {day: 16, action: resume}
+  - {day: 22, action: approve, subject: cobalt, kind: pilot, amount_eur: 2200}
