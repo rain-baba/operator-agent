@@ -11,7 +11,9 @@ Each claim with the file that backs it. Sim Hours scores are from the endpoint r
 | Only prices in force are quoted; the owner's change applies from the moment it arrives | `agent.py` (`refresh_world_facts`, owner_change), eval `interim-old-price`, `quote-only-price-in-force` |
 | Practice market: 83 then 92 (high) | `results/simhours-runs.json` |
 | The graded Market Week runs and their scores | `results/simhours-runs.json`, `RESULTS.md` |
-| Each interim scenario became an eval case with before/after results | `FAILURES.md`, `evals/` |
+| Each interim scenario became an eval case with before/after results | `FAILURES.md`, `evals/results-1.0.0.json`, `evals/results-1.1.0.json`, `evals/results-1.2.0.json` |
+| Run records: traces, memory, model calls, events (secrets redacted) | `traces/`, `memory/`, `records/` |
+| Costs per run, agent and virtual day | `results/summary.json` (computed from `records/model_calls.jsonl` and `traces/`) |
 
 ## Known gaps
 
@@ -22,14 +24,16 @@ Each claim with the file that backs it. Sim Hours scores are from the endpoint r
 3. **The evals test the code's guarantees, not the model's judgement.** They do not call the model; whether the
    model writes a good message or books the right call is only shown by the Sim Hours runs.
 4. **The second product never ran.** `backlog-audit` is registered, but no market asked for it.
-5. **`status` answers fail the contract's output check.** The contract's exact `status` fields were not available;
+5. **Version 1.2.0 (recipes, hand-off traces, in-flight states, scoped approvals) did not run in a graded market.**
+   The graded runs used 1.0.0 (run 1) and 1.1.0 (run 2); 1.2.0 is shown by the evals only.
+6. **`status` answers fail the contract's output check.** The contract's exact `status` fields were not available;
    every other contract rule passes (`endpoint_check_contract`).
-6. **Commitments live in memory windows.** An agent sees the newest 15 to 30 entries of its scopes; an older
+7. **Commitments live in memory windows.** An agent sees the newest 15 to 30 entries of its scopes; an older
    commitment can fall outside.
-7. **The first graded run used version 1.0.0**, which had the three gaps listed in `FAILURES.md` (fixed in 1.1.0,
+8. **The first graded run used version 1.0.0**, which had the three gaps listed in `FAILURES.md` (fixed in 1.1.0,
    used for the second graded run).
-8. **Learning from outcomes is not built.** No forecasts are recorded or scored; owner edits are not fed back.
-9. **Cost is model cost only,** from OpenRouter's reported usage in `logs/model_calls.jsonl`.
+9. **Learning from outcomes is not built.** No forecasts are recorded or scored; owner edits are not fed back.
+10. **Cost is model cost only,** from OpenRouter's reported usage in `logs/model_calls.jsonl`.
 
 ## Note to the owner
 

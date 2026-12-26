@@ -17,7 +17,7 @@ def rows(path):
 
 def main():
     out = {}
-    calls = rows(ROOT / "logs" / "model_calls.jsonl")
+    calls = rows(ROOT / "records" / "model_calls.jsonl") or rows(ROOT / "logs" / "model_calls.jsonl")
     for tf in sorted((ROOT / "traces").glob("*.jsonl")):
         tr = rows(tf)
         if not tr or str(tr[0].get("session", "")).startswith("check-"):

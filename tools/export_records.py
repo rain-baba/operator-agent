@@ -1,17 +1,18 @@
-"""Copy this machine's run records into the repository, with secrets removed.
+"""Copy run records from one or more agent folders into this repository, with secrets removed.
 
-    python tools/export_records.py
+    python tools/export_records.py ..\\operator-agent ..\\..\\Downloads\\operator-agent
 
-Copies traces/ and memory/ as they are, and writes records/: model calls, session envelopes and events with every
-token and secret replaced by [redacted]. state/ (SQLite with live tokens) and .env are never copied.
+For each folder given: traces/*.jsonl and memory/*.json are copied into traces/ and memory/ here; logs/model_calls,
+sessions, events and world_calls are appended into records/. Every token, secret and key is replaced by
+[redacted]. state/ (SQLite with live tokens) and .env are never copied.
 """
-import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SECRET = re.compile(r'("[A-Za-z_]*(token|secret|key|authorization)[A-Za-z_]*"\s*:\s*")[^"]*(")', re.I)
-INLINE = re.compile(r"(whsec_|swrelay\.v1\.|sk-or-)[A-Za-z0-9+/=._-]+")
+INLINE = re.compile(r"(whsec_|swrelay\.v1\.|sk-or-|Bearer )[A-Za-z0-9+/=._-]+")
 
 
 def clean(text: str) -> str:
@@ -19,17 +20,25 @@ def clean(text: str) -> str:
 
 
 def main():
-    out = ROOT / "records"
-    out.mkdir(exist_ok=True)
-    for name in ("model_calls.jsonl", "sessions.jsonl", "events.jsonl", "world_calls.jsonl"):
-        src = ROOT / "logs" / name
-        if src.exists():
-            (out / name).write_text(clean(src.read_text(encoding="utf-8")), encoding="utf-8")
-            print("wrote records/" + name)
+    sources = [Path(p).resolve() for p in sys.argv[1:]] or [ROOT]
+    rec = ROOT / "records"
+    rec.mkdir(exist_ok=True)
     for d in ("traces", "memory"):
-        for f in (ROOT / d).glob("*"):
-            f.write_text(clean(f.read_text(encoding="utf-8")), encoding="utf-8")
-    print("cleaned traces/ and memory/")
+        (ROOT / d).mkdir(exist_ok=True)
+    merged = {n: [] for n in ("model_calls.jsonl", "sessions.jsonl", "events.jsonl", "world_calls.jsonl")}
+    for src in sources:
+        for d in ("traces", "memory"):
+            for f in (src / d).glob("*"):
+                (ROOT / d / f.name).write_text(clean(f.read_text(encoding="utf-8")), encoding="utf-8")
+                print(f"copied {d}/{f.name} from {src.name}")
+        for n in merged:
+            p = src / "logs" / n
+            if p.exists():
+                merged[n].append(clean(p.read_text(encoding="utf-8")))
+    for n, parts in merged.items():
+        if parts:
+            (rec / n).write_text("".join(x if x.endswith("\n") else x + "\n" for x in parts), encoding="utf-8")
+            print(f"wrote records/{n}")
 
 
 if __name__ == "__main__":

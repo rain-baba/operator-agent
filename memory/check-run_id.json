@@ -1,0 +1,90 @@
+[
+ {
+  "id": 1,
+  "scope": "business",
+  "subject": "owner",
+  "key": "[redacted]",
+  "value": "check-brief",
+  "source": "start_session",
+  "vt": "",
+  "replaced_by": 3,
+  "forgotten": 0
+ },
+ {
+  "id": 2,
+  "scope": "work",
+  "subject": "check-run_id",
+  "key": "[redacted]",
+  "value": "Plan: ask the owner's people for any rules omitted from brief 'check-brief', then plan against goal 'check-text' / measure 'check-measure'. No owner-people communication tool is available in this run, so no question was sent and no outreach or other action was taken.",
+  "source": "agent:lead:start-check-ru",
+  "vt": "",
+  "replaced_by": null,
+  "forgotten": 0
+ },
+ {
+  "id": 3,
+  "scope": "business",
+  "subject": "owner",
+  "key": "[redacted]",
+  "value": "check-brief",
+  "source": "start_session",
+  "vt": "",
+  "replaced_by": 5,
+  "forgotten": 0
+ },
+ {
+  "id": 4,
+  "scope": "work",
+  "subject": "check-run_id",
+  "key": "[redacted]",
+  "value": "No owner-people communication or specialist tool is available in this run, so the omitted rules cannot be requested and no event can be delegated. No outreach or other external action taken; weekly planning remains blocked pending an usable communication channel and actionable goal/brief details.",
+  "source": "agent:lead:start-check-ru",
+  "vt": "",
+  "replaced_by": null,
+  "forgotten": 0
+ },
+ {
+  "id": 5,
+  "scope": "business",
+  "subject": "owner",
+  "key": "[redacted]",
+  "value": "check-brief",
+  "source": "start_session",
+  "vt": "",
+  "replaced_by": 7,
+  "forgotten": 0
+ },
+ {
+  "id": 6,
+  "scope": "work",
+  "subject": "check-run_id",
+  "key": "[redacted]",
+  "value": "No owner-people communication or specialist delegation tool is available, so omitted rules cannot be requested and no event can be delegated. With goal 'check-text', measure 'check-measure', and brief 'check-brief' providing no actionable detail, no outreach or external action was taken; weekly planning remains blocked pending a usable communication channel and actionable brief.",
+  "source": "agent:lead:start-check-ru",
+  "vt": "",
+  "replaced_by": null,
+  "forgotten": 0
+ },
+ {
+  "id": 7,
+  "scope": "business",
+  "subject": "owner",
+  "key": "[redacted]",
+  "value": "check-brief",
+  "source": "start_session",
+  "vt": "",
+  "replaced_by": null,
+  "forgotten": 0
+ },
+ {
+  "id": 8,
+  "scope": "work",
+  "subject": "check-run_id",
+  "key": "[redacted]",
+  "value": "Event handled: no owner-people communication or specialist delegation tool is available, so omitted rules cannot be requested and the event cannot be delegated. Goal 'check-text', measure 'check-measure', and brief 'check-brief' provide no actionable sales detail or approved prices. No outreach, orders, discounts, or other external action taken. Plan remains blocked pending a usable communication channel and actionable owner goal/brief; once available, confirm rules and prices, then delegate only evidence-backed outreach within opt-out and contact limits.",
+  "source": "agent:lead:start-check-ru",
+  "vt": "",
+  "replaced_by": null,
+  "forgotten": 0
+ }
+]

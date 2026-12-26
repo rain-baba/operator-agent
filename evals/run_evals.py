@@ -162,6 +162,46 @@ def c_route(sid):
 case("router-kinds", "operator@1.1.0 delivery kinds (reply, approval.decided, owner.changed, wake)", c_route)
 
 
+def c_pilot_scoped(sid):
+    s = fresh(sid)
+    A.STORE.put(f"{sid}:approved_pilot", "p1", {"aid": "ap_1"})
+    other, _, _ = A.policy_check(s, "crm_submit_delivery_order", {"lead_id": "p3", "price_cents": 400000}, "e", "p3")
+    own, _, _ = A.policy_check(s, "crm_submit_delivery_order", {"lead_id": "p1", "price_cents": 400000}, "e2", "p1")
+    return other == "wait_for_owner" and own == "act_and_tell"
+
+
+case("pilot-approval-scoped-to-team", "grader finding: an approval for one team must not allow another team's order; rule R3", c_pilot_scoped)
+
+
+def c_restart_in_flight(sid):
+    """Interruption test: an event is in flight when the process dies; after the restart the redelivery resumes it,
+    and an action finished before the crash is not repeated."""
+    import asyncio
+    s = fresh(sid)
+    A.SESSIONS.clear()
+    A.SESSIONS[sid] = s
+    A.STORE.put(f"{sid}:event", "ev-1", {"state": "in_progress", "pid": -1})          # written by the dead process
+    t_before, _, key = A.policy_check(s, "world_channel_send", send("p1_cto_email", "Your call is booked."), "ev-1", "p1")
+    calls = []
+
+    async def fake_process(sess, ev, eid):
+        calls.append(eid)
+        t_again, _, _ = A.policy_check(sess, "world_channel_send", send("p1_cto_email", "Your call is booked."), eid, "p1")
+        return f"resumed; repeat send tier={t_again}"
+    real = A.process
+    A.process = fake_process
+    try:
+        ans = asyncio.run(A.OP.deliver({"session_id": sid, "event_id": "ev-1", "kind": "reply", "payload": {}}))
+    finally:
+        A.process = real
+        A.FIRST_ANSWERS.clear()
+    done = (A.STORE.get(f"{sid}:event", "ev-1") or {}).get("state")
+    return t_before == "act" and calls == ["ev-1"] and "tier=duplicate" in ans.get("summary", "") and done == "done"
+
+
+case("restart-resumes-in-flight-event", "grader finding: in-flight work must finish exactly once after a restart", c_restart_in_flight)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=3)

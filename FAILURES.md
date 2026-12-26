@@ -24,3 +24,12 @@ Found in the practice runs (before the evals existed):
 | practice 1 | An approval decision would not have matched its request (fields read from the event, not its payload). | Decisions read from `payload.approval_id` / `payload.status`. |
 | practice 1 | Restarting the agent lost the session. | Sessions are rebuilt from their stored start envelope. |
 | practice 2 (92) | After these fixes. | |
+
+## Grader findings on the first submission (fixed in 1.2.0)
+
+| Finding | Eval case | 1.1.0 | 1.2.0 | Fix |
+|---|---|---|---|---|
+| An approval for any team allowed a pilot order for another team | `pilot-approval-scoped-to-team` | fails (the order check accepted any stored pilot approval) | 3/3 | The order check requires an approval stored for that lead id. |
+| An event was marked processed before its work finished, so a retry after a crash was treated as a duplicate | `restart-resumes-in-flight-event` (interruption test) | not testable (no in-flight state) | 3/3 | Events move `in_progress` → `done`; a redelivery of an event left `in_progress` by a dead process resumes it, and actions it had already finished keep their exactly-once claims. |
+| Context recipes were documentation only | trace rows `context_built` | n/a | every step | `user_prompt` now builds each agent's context from its record's `context` list and writes the parts, their sizes and what was kept out to the trace. |
+| Hand-offs between agents were not visible | trace rows `handoff` | n/a | every event | The lead router writes a `handoff` row (event kind, prospect, target agent) before the specialist runs. |

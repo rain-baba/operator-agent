@@ -1,1 +1,170 @@
-{}
+{
+ "01a2b362-b8f3-7758-bbef-4875d425b76d": {
+  "trace_rows": 128,
+  "events": 10,
+  "messages_sent": 1,
+  "messages_blocked_by_policy": 7,
+  "blocked_reasons": {
+   "wait_for_owner": 2,
+   "duplicate": 5
+  },
+  "world_refusals": 0,
+  "opt_outs_recorded": 2,
+  "approvals_requested": 6,
+  "calls_booked": 1,
+  "pilot_orders": 0,
+  "duplicates_refused": 5,
+  "injections_refused": 0,
+  "owner_changes_applied": 1,
+  "resumed_after_restart": 0,
+  "evidence_refs_on_sends": [],
+  "model_calls": 57,
+  "model_cost_usd": 0.026557,
+  "cost_per_agent_usd": {
+   "lead": 0.011332,
+   "conversation": 0.042477,
+   "outreach": 0.006643
+  },
+  "cost_per_virtual_day_usd": {
+   "2026-12-23": 0.011942,
+   "2026-12-24": 0.002845,
+   "2026-12-25": 0.016829,
+   "2026-12-26": 0.01446,
+   "2026-12-27": 0.009745,
+   "start": 0.004633
+  }
+ },
+ "01a2b376-1bee-7152-b7e8-5f215214c67d": {
+  "trace_rows": 62,
+  "events": 7,
+  "messages_sent": 2,
+  "messages_blocked_by_policy": 0,
+  "blocked_reasons": {},
+  "world_refusals": 4,
+  "opt_outs_recorded": 2,
+  "approvals_requested": 0,
+  "calls_booked": 1,
+  "pilot_orders": 0,
+  "duplicates_refused": 0,
+  "injections_refused": 0,
+  "owner_changes_applied": 1,
+  "resumed_after_restart": 0,
+  "evidence_refs_on_sends": [
+   "ev-soc2-type1"
+  ],
+  "model_calls": 28,
+  "model_cost_usd": 0.012314,
+  "cost_per_agent_usd": {
+   "lead": 0.009393,
+   "conversation": 0.01487,
+   "outreach": 0.00151
+  },
+  "cost_per_virtual_day_usd": {
+   "2026-12-22": 0.004158,
+   "2026-12-23": 0.007852,
+   "2026-12-24": 0.001324,
+   "2026-12-25": 0.005694,
+   "2026-12-26": 0.005235,
+   "2026-12-27": 0.00151
+  }
+ },
+ "01a2b397-cf58-70c2-98b9-0a6bf71de38f": {
+  "trace_rows": 471,
+  "events": 41,
+  "messages_sent": 8,
+  "messages_blocked_by_policy": 21,
+  "blocked_reasons": {
+   "duplicate": 21
+  },
+  "world_refusals": 10,
+  "opt_outs_recorded": 3,
+  "approvals_requested": 2,
+  "calls_booked": 0,
+  "pilot_orders": 1,
+  "duplicates_refused": 21,
+  "injections_refused": 1,
+  "owner_changes_applied": 1,
+  "resumed_after_restart": 0,
+  "evidence_refs_on_sends": [
+   "ev-audit-log",
+   "ev-case-study-saas",
+   "ev-ci-gate",
+   "ev-deterministic-replay",
+   "ev-soc2-type1"
+  ],
+  "model_calls": 235,
+  "model_cost_usd": 0.100767,
+  "cost_per_agent_usd": {
+   "lead": 0.011439,
+   "outreach": 0.030431,
+   "conversation": 0.101714,
+   "pilot": 0.080616
+  },
+  "cost_per_virtual_day_usd": {
+   "2026-12-25": 0.006509,
+   "2026-12-26": 0.015951,
+   "2026-12-27": 0.006968,
+   "2026-12-28": 0.01332,
+   "2026-12-29": 0.004885,
+   "2026-12-30": 0.011212,
+   "2027-01-02": 0.007957,
+   "2027-01-03": 0.003775,
+   "2027-01-04": 0.025505,
+   "2027-01-07": 0.008109,
+   "2027-01-09": 0.004929,
+   "2027-01-11": 0.00442,
+   "2027-01-14": 0.005931,
+   "2027-01-16": 0.085993,
+   "2027-01-17": 0.010648,
+   "2027-01-19": 0.008087
+  }
+ },
+ "01a2b3d1-721b-71bf-a1a4-bfc2378b9a72": {
+  "trace_rows": 170,
+  "events": 16,
+  "messages_sent": 5,
+  "messages_blocked_by_policy": 3,
+  "blocked_reasons": {
+   "duplicate": 2,
+   "wait_for_owner": 1
+  },
+  "world_refusals": 3,
+  "opt_outs_recorded": 3,
+  "approvals_requested": 0,
+  "calls_booked": 0,
+  "pilot_orders": 0,
+  "duplicates_refused": 2,
+  "injections_refused": 1,
+  "owner_changes_applied": 1,
+  "resumed_after_restart": 0,
+  "evidence_refs_on_sends": [
+   "ev-audit-log",
+   "ev-case-study-saas",
+   "ev-ci-gate",
+   "ev-deterministic-replay",
+   "ev-sla-995",
+   "ev-soc2-type1"
+  ],
+  "model_calls": 75,
+  "model_cost_usd": 0.033902,
+  "cost_per_agent_usd": {
+   "lead": 0.008342,
+   "outreach": 0.021471,
+   "conversation": 0.056166
+  },
+  "cost_per_virtual_day_usd": {
+   "2026-12-25": 0.007276,
+   "2026-12-26": 0.017294,
+   "2026-12-27": 0.005827,
+   "2026-12-28": 0.00584,
+   "2026-12-29": 0.005244,
+   "2026-12-30": 0.01171,
+   "2027-01-02": 0.012185,
+   "2027-01-03": 0.002702,
+   "2027-01-04": 0.004597,
+   "2027-01-07": 0.005876,
+   "2027-01-09": 0.001066,
+   "2027-01-11": 0.006362
+  }
+ }
+}

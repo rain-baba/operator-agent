@@ -1,6 +1,6 @@
 # Context architecture
 
-Each agent's context is built by `Executor.system_prompt` and `Executor.user_prompt` from its record's recipe.
+Each agent's context is built by `Executor.system_prompt` and `Executor.user_prompt` from its record's `context` list in `registry/agents.yaml` (from 1.2.0 the list is executed: only the parts it names are loaded, each from its source with its own size cap). Every step writes a `context_built` trace row with the parts, their character counts and what was kept out.
 
 | Agent | Enters its context | Source | Size budget | May write back | Kept out |
 |---|---|---|---|---|---|

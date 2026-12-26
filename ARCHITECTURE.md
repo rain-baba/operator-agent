@@ -28,7 +28,7 @@ the policy check, where no record can remove them.
 `deliver(event)` → idempotency check on `event_id` (SQLite claim) → `process()` under the session lock (one event
 at a time, so two agents never act on one prospect at once) → **router** (code, by event kind: `reply` →
 conversation, `approval.decided` → conversation or pilot, `owner.changed` → lead, `wake` → outreach, new
-prospect → research then outreach) → executor runs the specialist → answer `{event_id, status: handled, summary}`
+prospect → research then outreach) → a `handoff` trace row (event kind, prospect, target agent) → executor runs the specialist → answer `{event_id, status: handled, summary}`
 within the deliver deadline (240 s budget; past it the work finishes in the background and the answer is
 `accepted`).
 
